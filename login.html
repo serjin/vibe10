@@ -46,13 +46,17 @@
           <label for="email">이메일</label>
           <input type="email" id="email" required>
         </p>
-        <p class="field">
+        <p class="field" id="password-field">
           <label for="password">비밀번호</label>
           <input type="password" id="password" required>
         </p>
         <button type="submit" class="button" id="submit-button">로그인</button>
       </form>
       <p class="result" id="result"></p>
+      <!-- 로그인 화면에서만 보이는 비밀번호 찾기 링크 -->
+      <p class="switch" id="forgot-row">
+        <a href="#" id="forgot-link">비밀번호를 잊으셨나요?</a>
+      </p>
       <p class="switch">
         <span id="switch-text">계정이 없나요?</span>
         <a href="#" id="switch-link">회원가입</a>
@@ -84,24 +88,44 @@
     const colorField = document.getElementById("color-field");
     const bioField = document.getElementById("bio-field");
     const birthdateField = document.getElementById("birthdate-field");
+    const passwordField = document.getElementById("password-field");
+    const passwordInput = document.getElementById("password");
+    const forgotRow = document.getElementById("forgot-row");
+    const forgotLink = document.getElementById("forgot-link");
 
-    // 현재 모드: "login" 또는 "signup"
+    // 비밀번호 재설정 메일의 링크를 누르면 돌아올 주소
+    const RESET_REDIRECT_URL = "https://serjin.github.io/vibe10/new-password.html";
+
+    // 현재 모드: "login", "signup" 또는 "reset"(비밀번호 재설정)
     let mode = "login";
 
     function setMode(newMode) {
       mode = newMode;
       showMessage("");
+      submitButton.disabled = false;
       // 이름·한줄 소개·생년월일·좋아하는 색 입력 칸은 회원가입 화면에서만 보여줌
-      nameField.hidden = (mode === "login");
-      bioField.hidden = (mode === "login");
-      birthdateField.hidden = (mode === "login");
-      colorField.hidden = (mode === "login");
+      const isSignup = (mode === "signup");
+      nameField.hidden = !isSignup;
+      bioField.hidden = !isSignup;
+      birthdateField.hidden = !isSignup;
+      colorField.hidden = !isSignup;
+      // 비밀번호 재설정 화면에서는 이메일 칸만 보여줌
+      passwordField.hidden = (mode === "reset");
+      passwordInput.required = (mode !== "reset");
+      // "비밀번호를 잊으셨나요?" 링크는 로그인 화면에서만 보여줌
+      forgotRow.hidden = (mode !== "login");
       if (mode === "login") {
         title.textContent = "로그인";
         submitButton.textContent = "로그인";
         switchText.textContent = "계정이 없나요?";
         switchLink.textContent = "회원가입";
         document.title = "로그인";
+      } else if (mode === "reset") {
+        title.textContent = "비밀번호 재설정";
+        submitButton.textContent = "재설정 링크 보내기";
+        switchText.textContent = "비밀번호가 생각났나요?";
+        switchLink.textContent = "로그인";
+        document.title = "비밀번호 재설정";
       } else {
         title.textContent = "회원가입";
         submitButton.textContent = "회원가입";
@@ -114,6 +138,11 @@
     switchLink.addEventListener("click", (event) => {
       event.preventDefault();
       setMode(mode === "login" ? "signup" : "login");
+    });
+
+    forgotLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      setMode("reset");
     });
 
     // 안내 문구(로그인 중... 등)를 보여줌
@@ -144,7 +173,19 @@
       const email = document.getElementById("email").value;
       const password = document.getElementById("password").value;
 
-      if (mode === "login") {
+      if (mode === "reset") {
+        showMessage("보내는 중...");
+        submitButton.disabled = true; // 여러 번 눌러 메일이 중복으로 가지 않게 함
+        const { error } = await client.auth.resetPasswordForEmail(email, {
+          redirectTo: RESET_REDIRECT_URL
+        });
+        submitButton.disabled = false;
+        if (error) {
+          showError(toKoreanError(error));
+        } else {
+          showMessage("이메일을 확인해주세요");
+        }
+      } else if (mode === "login") {
         showMessage("로그인 중...");
         const { error } = await client.auth.signInWithPassword({ email, password });
         if (error) {
