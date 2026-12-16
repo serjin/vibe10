@@ -1,0 +1,259 @@
+/* 프리텐다드 글꼴 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+/* ===== 기본 색상 ===== */
+:root {
+  /* 기본 컬러(남색). 로그인한 사람이 좋아하는 색을 골랐다면
+     theme.js가 이 값들을 그 색에 맞게 덮어씀 */
+  --primary: #1e2a5a;        /* 주컬러: 버튼·로고 배경 */
+  --primary-hover: #2c3d7d;  /* 버튼에 마우스를 올렸을 때 */
+  --primary-light: #e8ebf5;  /* 서브컬러: 카드 배경·입력 칸 강조 */
+  --primary-text: #1e2a5a;   /* 포인트컬러: 제목·링크 글자 (흰 배경에서 잘 읽히는 색) */
+  --on-primary: #ffffff;     /* 주컬러 배경 위의 글자색 */
+  --text: #1c1f2a;
+  --text-muted: #5f6577;
+  --border: #d6d9e3;
+  --bg: #f6f7fb;
+  --error: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* hidden 속성이 다른 display 설정에 덮이지 않도록 */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary-text);
+}
+
+/* ===== 상단 머리글 ===== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-text);
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.site-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-nav a:hover {
+  color: var(--primary-text);
+}
+
+/* ===== 히어로 영역 ===== */
+.hero {
+  padding: 72px 32px;
+  background: var(--primary-light);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.hero-intro {
+  max-width: 960px;
+  margin: 0 auto;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-text);
+  word-break: keep-all;
+}
+
+/* ===== 본문 ===== */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+
+h1 {
+  color: var(--primary-text);
+}
+
+/* ===== 로그인 카드 ===== */
+.auth-card {
+  max-width: 400px;
+  margin: 64px auto;
+  padding: 40px 32px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.auth-card h1 {
+  margin: 0 0 24px;
+  font-size: 24px;
+}
+
+.field {
+  margin: 0 0 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.field input[type="color"] {
+  width: 64px;
+  height: 40px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--primary-text);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.button {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-primary);
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--primary-hover);
+}
+
+.result {
+  min-height: 1.6em;
+  margin: 16px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+/* ===== 마이페이지 카드 ===== */
+.profile-card {
+  max-width: 480px;
+  margin: 24px 0;
+  padding: 28px 32px;
+  background: var(--primary-light);
+  border-radius: 16px;
+}
+
+.profile-card p {
+  margin: 0;
+}
+
+.profile-card .profile-name {
+  margin-bottom: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.profile-info {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.profile-info span {
+  margin-left: 6px;
+}
+
+.color-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+.profile-info .color-swatch + span {
+  margin-left: 4px;
+}
+
+.button-outline {
+  width: auto;
+  padding: 10px 20px;
+  color: var(--primary-text);
+  background: #fff;
+  border: 1px solid var(--primary-text);
+}
+
+.button-outline:hover {
+  color: var(--on-primary);
+}
+
+.result.error {
+  padding: 10px 12px;
+  color: var(--error);
+  background: #fdecea;
+  border: 1px solid #f5c2bd;
+  border-radius: 8px;
+}
+
+.switch {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.switch a {
+  font-weight: 600;
+}

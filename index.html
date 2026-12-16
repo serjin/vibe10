@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script>
+    // ===== Supabase 설정 =====
+    const SUPABASE_URL = "https://fudjzxgxjahmijxhfjyb.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_s5wHUrahGsSkSokYcr09cg_W-u-N2GA";
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 포트폴리오</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">P</span>
+      <span>내 포트폴리오</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">홈</a>
+      <a href="mypage.html" id="mypage-link" hidden>마이페이지</a>
+      <a href="login.html" id="auth-link">로그인</a>
+    </nav>
+  </header>
+
+  <!-- 히어로 영역: 로그인 상태에 따라 한줄 소개를 보여줌 -->
+  <section class="hero">
+    <p class="hero-intro" id="hero-intro">포트폴리오 사이트 입니다.</p>
+  </section>
+
+  <main>
+    <h1>내 포트폴리오</h1>
+  </main>
+
+  <script>
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const authLink = document.getElementById("auth-link");
+
+    // 로그인 상태면 "로그아웃"으로 바꾸고, 누르면 로그아웃 후 login.html로 이동
+    client.auth.getSession().then(({ data }) => {
+      applyUserTheme(data.session); // 좋아하는 색이 있으면 사이트 컬러로 적용
+      if (!data.session) return; // 로그인 안 한 상태: 그대로 "로그인" 링크, 히어로도 기본 문구
+
+      // 히어로: 회원가입 때 적은 한줄 소개, 없으면 기본 인사
+      const bio = (data.session.user.user_metadata.bio || "").trim();
+      document.getElementById("hero-intro").textContent = bio || "안녕하세요 반갑습니다";
+
+      document.getElementById("mypage-link").hidden = false; // 로그인했을 때만 보임
+      authLink.textContent = "로그아웃";
+      authLink.addEventListener("click", async (event) => {
+        event.preventDefault();
+        await client.auth.signOut();
+        location.href = "login.html";
+      });
+    });
+  </script>
+</body>
+</html>
